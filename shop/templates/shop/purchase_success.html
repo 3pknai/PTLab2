@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Покупка оформлена</title>
+</head>
+<body>
+    <div>
+        <h1>Спасибо за покупку, {{ purchase.customer.name }}!</h1>
+        <p>Товар: {{ purchase.product.name }}</p>
+        <p>Адрес доставки: {{ purchase.address }}</p>
+        <p>Цена без скидки: {{ purchase.unit_price }} руб.</p>
+        <p>Скидка: {{ purchase.discount_percent }}%</p>
+        <p>К оплате: {{ purchase.total_price }} руб.</p>
+        <p><a href="{% url 'index' %}">Купить ещё</a></p>
+        <p><a href="{% url 'customers' %}">Покупатели и скидки</a></p>
+    </div>
+</body>
+</html>

@@ -1,6 +1,9 @@
-from django.test import TestCase
-from shop.models import Product, Purchase
 from datetime import datetime
+
+from django.test import TestCase
+
+from shop.models import Customer, Product, Purchase
+
 
 class ProductTestCase(TestCase):
     def setUp(self):
@@ -21,18 +24,23 @@ class ProductTestCase(TestCase):
 class PurchaseTestCase(TestCase):
     def setUp(self):
         self.product_book = Product.objects.create(name="book", price="740")
+        self.customer = Customer.objects.create(name="Ivanov")
         self.datetime = datetime.now()
         Purchase.objects.create(product=self.product_book,
-                                person="Ivanov",
+                                customer=self.customer,
                                 address="Svetlaya St.")
 
     def test_correctness_types(self):
-        self.assertIsInstance(Purchase.objects.get(product=self.product_book).person, str)
-        self.assertIsInstance(Purchase.objects.get(product=self.product_book).address, str)
-        self.assertIsInstance(Purchase.objects.get(product=self.product_book).date, datetime)
+        purchase = Purchase.objects.get(product=self.product_book)
+        self.assertIsInstance(purchase.customer.name, str)
+        self.assertIsInstance(purchase.address, str)
+        self.assertIsInstance(purchase.date, datetime)
 
     def test_correctness_data(self):
-        self.assertTrue(Purchase.objects.get(product=self.product_book).person == "Ivanov")
-        self.assertTrue(Purchase.objects.get(product=self.product_book).address == "Svetlaya St.")
-        self.assertTrue(Purchase.objects.get(product=self.product_book).date.replace(microsecond=0) == \
-            self.datetime.replace(microsecond=0))
+        purchase = Purchase.objects.get(product=self.product_book)
+        self.assertEqual(purchase.customer.name, "Ivanov")
+        self.assertEqual(purchase.address, "Svetlaya St.")
+        self.assertEqual(
+            purchase.date.replace(microsecond=0),
+            self.datetime.replace(microsecond=0),
+        )

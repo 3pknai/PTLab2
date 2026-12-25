@@ -1,15 +1,20 @@
 - model: shop.product
   pk: 1
   fields:
-    name: Стол
-    price: 2000
+    name: Пылесос
+    price: 7000
 - model: shop.product
   pk: 2
   fields:
-    name: Стул
-    price: 1000
+    name: Набор кастрюль
+    price: 5000
 - model: shop.product
   pk: 3
   fields:
-    name: Табурет
-    price: 500
+    name: Чайник электрический
+    price: 2500
+- model: shop.product
+  pk: 4
+  fields:
+    name: Набор полотенец
+    price: 900

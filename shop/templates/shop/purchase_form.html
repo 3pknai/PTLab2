@@ -6,23 +6,13 @@
 </head>
 <body>
     <div>
-        <h3>Покупка</h3>
+        <h3>Покупка: {{ product.name }}</h3>
+        <p>Цена: {{ product.price }} руб.</p>
         <form method="post">{% csrf_token %}
-            <input type="hidden" value="{{ view.kwargs.product_id }}" name="product" />
-            <table>
-                <tr>
-                    <td><p>Введите свое имя </p></td>
-                    <td><input type="text" name="person" /> </td>
-                </tr>
-                <tr>
-                    <td><p>Введите адрес доставки:</p></td>
-                    <td>
-                        <input type="text" name="address" />
-                    </td>
-                </tr>
-                <tr><td><input type="submit" value="Отправить" /> </td><td></td></tr>
-            </table>
+            {{ form.as_p }}
+            <button type="submit">Оформить покупку</button>
         </form>
+        <p><a href="{% url 'index' %}">Вернуться к товарам</a></p>
     </div>
 </body>
 </html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Покупатели и скидки</title>
+</head>
+<body>
+    <div>
+        <h1>Учёт покупателей</h1>
+        <table>
+            <tr>
+                <th>Покупатель</th>
+                <th>Покупок</th>
+                <th>Скидка на следующую покупку</th>
+            </tr>
+            {% for customer in customers %}
+            <tr>
+                <td>{{ customer.name }}</td>
+                <td>{{ customer.purchases_total }}</td>
+                <td>{{ customer.next_discount }}%</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="3">Покупателей пока нет.</td></tr>
+            {% endfor %}
+        </table>
+        <p><a href="{% url 'index' %}">Вернуться к товарам</a></p>
+    </div>
+</body>
+</html>
