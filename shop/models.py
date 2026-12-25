@@ -32,11 +32,8 @@ class Purchase(models.Model):
         Customer,
         on_delete=models.PROTECT,
         related_name='purchases',
-        null=True,
-        blank=True,
     )
     product = models.ForeignKey(Product, on_delete=models.CASCADE)
-    person = models.CharField(max_length=200)
     address = models.CharField(max_length=200)
     date = models.DateTimeField(auto_now_add=True)
     unit_price = models.PositiveIntegerField(default=0, editable=False)
@@ -49,7 +46,7 @@ class Purchase(models.Model):
     )
 
     def save(self, *args, **kwargs) -> None:
-        if self._state.adding and self.customer is not None:
+        if self._state.adding:
             self.unit_price = self.product.price
             self.discount_percent = calculate_discount(
                 self.customer.purchase_count

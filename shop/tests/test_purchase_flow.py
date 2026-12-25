@@ -70,7 +70,6 @@ class PurchaseFlowTests(TestCase):
         Purchase.objects.create(
             customer=customer,
             product=self.product,
-            person=customer.name,
             address='Волгоград',
         )
         response = self.client.post(

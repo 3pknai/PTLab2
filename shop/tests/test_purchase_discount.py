@@ -15,7 +15,6 @@ class PurchaseDiscountTests(TestCase):
         return Purchase.objects.create(
             customer=customer or self.customer,
             product=self.product,
-            person='Иванов Иван',
             address='Волгоград',
         )
 
@@ -74,13 +73,11 @@ class PurchaseDiscountTests(TestCase):
         Purchase.objects.create(
             customer=self.customer,
             product=product,
-            person='Иванов Иван',
             address='Волгоград',
         )
         purchase = Purchase.objects.create(
             customer=self.customer,
             product=product,
-            person='Иванов Иван',
             address='Волгоград',
         )
         self.assertEqual(purchase.total_price, Decimal('949.05'))

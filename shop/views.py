@@ -34,7 +34,6 @@ class PurchaseCreate(FormView):
             self.object = Purchase.objects.create(
                 customer=customer,
                 product=product,
-                person=customer.name,
                 address=form.cleaned_data['address'],
             )
         return render(
