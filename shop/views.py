@@ -1,7 +1,9 @@
 from django.db import transaction
+from django.db.models import Count
 from django.shortcuts import get_object_or_404, render
 from django.views.generic.edit import FormView
 
+from .discounts import calculate_discount
 from .forms import PurchaseForm
 from .models import Customer, Product, Purchase
 
@@ -41,3 +43,13 @@ class PurchaseCreate(FormView):
             'shop/purchase_success.html',
             {'purchase': self.object},
         )
+
+
+def customers(request):
+    rows = list(
+        Customer.objects.annotate(purchases_total=Count('purchases'))
+        .order_by('name')
+    )
+    for row in rows:
+        row.next_discount = calculate_discount(row.purchases_total)
+    return render(request, 'shop/customers.html', {'customers': rows})
