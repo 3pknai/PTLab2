@@ -1,3 +1,5 @@
+from decimal import ROUND_HALF_UP, Decimal
+
 from django.db import models
 
 from .discounts import calculate_discount
@@ -45,3 +47,17 @@ class Purchase(models.Model):
         default=0,
         editable=False,
     )
+
+    def save(self, *args, **kwargs) -> None:
+        if self._state.adding and self.customer is not None:
+            self.unit_price = self.product.price
+            self.discount_percent = calculate_discount(
+                self.customer.purchase_count
+            )
+            price = Decimal(self.unit_price)
+            percent = Decimal(100 - self.discount_percent)
+            self.total_price = (price * percent / Decimal(100)).quantize(
+                Decimal('0.01'),
+                rounding=ROUND_HALF_UP,
+            )
+        super().save(*args, **kwargs)
