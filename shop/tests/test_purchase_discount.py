@@ -81,3 +81,24 @@ class PurchaseDiscountTests(TestCase):
             address='Волгоград',
         )
         self.assertEqual(purchase.total_price, Decimal('949.05'))
+
+    def test_customer_discount_properties(self):
+        self.assertEqual(str(self.customer), 'Иванов Иван')
+        self.assertEqual(self.customer.next_discount_percent, 0)
+        self.make_purchase()
+        self.make_purchase()
+        self.assertEqual(self.customer.purchase_count, 2)
+        self.assertEqual(self.customer.next_discount_percent, 10)
+
+    def test_repeated_save_does_not_recalculate_purchase(self):
+        purchase = self.make_purchase()
+        self.product.price = 2000
+        self.product.save()
+        purchase.address = 'Новый адрес'
+        purchase.save()
+        purchase.refresh_from_db()
+
+        self.assertEqual(purchase.address, 'Новый адрес')
+        self.assertEqual(purchase.unit_price, 1000)
+        self.assertEqual(purchase.discount_percent, 0)
+        self.assertEqual(purchase.total_price, Decimal('1000.00'))

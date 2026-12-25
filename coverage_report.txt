@@ -1,0 +1,12 @@
+﻿Name                Stmts   Miss Branch BrPart   Cover   Missing
+----------------------------------------------------------------
+shop\__init__.py        0      0      0      0  100.0%
+shop\admin.py          16      0      0      0  100.0%
+shop\apps.py            4      0      0      0  100.0%
+shop\discounts.py       6      0      2      0  100.0%
+shop\forms.py           4      0      0      0  100.0%
+shop\models.py         33      0      2      0  100.0%
+shop\urls.py            3      0      0      0  100.0%
+shop\views.py          29      0      2      0  100.0%
+----------------------------------------------------------------
+TOTAL                  95      0      6      0  100.0%
